@@ -18,16 +18,20 @@ const worker = new Worker(
             case "registrationEmail":{
                 const {email,fullName}=job.data;
                 await sendRegistrationEmail(email,fullName);
+                break;
             }
 
             case "transactionSuccess":{
                 const {email,name,amount,toAccount}=job.data;
                 await sendTransactionSuccessEmail(email,name,amount,toAccount);
+                break;
             }
 
             case "transactionFailure":{
                 const {email,name,amount,toAccount}=job.data;
-                await sendTransactionFailureEmail(email,name,amount,toAccount);            }
+                await sendTransactionFailureEmail(email,name,amount,toAccount);
+                break;
+             }
         }
 
     },
