@@ -1,6 +1,7 @@
 import {Router} from "express"
 import authMiddleware from "../middlewares/auth.middleware.js";
 import { accountCreateController, getAllAccountsController, getAccountBalanceController } from "../controllers/account.controllers.js";
+import { generalLimiter } from "../config/rateLimiter.js";
 const router=Router();
 
 /**
@@ -22,5 +23,5 @@ router.route("/create").post(authMiddleware,accountCreateController);
  * - GET /api/v1/accounts/balance/:accountId
  */
 
-router.route("/balance/:accountId").get(authMiddleware,getAccountBalanceController);
+router.route("/balance/:accountId").get(generalLimiter,authMiddleware,getAccountBalanceController);
 export default router;

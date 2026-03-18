@@ -11,7 +11,7 @@ const PORT=process.env.PORT;
 ConnectDB()
 .then(()=>{
     app.listen(PORT,()=>{
-        console.log(`server is live on localhost://localhost:${PORT}`);
+        console.log(`server is live on http://localhost:${PORT}`);
     })
 })
 .catch((error)=>{

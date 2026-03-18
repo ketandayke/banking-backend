@@ -2,6 +2,7 @@ import express from 'express'
 import errorHandler from './middlewares/errorHandler.js';
 import cookieParser from "cookie-parser"
 import cors from "cors";
+import helmet from "helmet";
 /**
  *  import all routers
  */
@@ -11,10 +12,11 @@ import transactionRouter from "./routes/transaction.routes.js"
 const app=express();
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://your-frontend-domain.com"
+    "https://your-frontend-domain.com",
+    "*"
   ];
   
-  app.use(
+app.use(
     cors({
       origin: function (origin, callback) {
         if (!origin || allowedOrigins.includes(origin)) {
@@ -29,6 +31,7 @@ const allowedOrigins = [
 app.use(express.json());
 app.use(express.urlencoded({ extended: true })); 
 app.use(cookieParser());
+app.use(helmet())
 
 /**
  * configuring all routes

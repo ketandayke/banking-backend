@@ -15,7 +15,7 @@ async function authMiddleware(req,res,next){
     try {
         const decoded=await jwt.verify(token,process.env.ACCESS_JWT_SECRET)
         const user=await User.findById(decoded._id);
-        console.log(`user loggedin successfully ${user}`);
+        // console.log(`user loggedin successfully ${user}`);
         req.user=user;
         return next();
     } catch (error) {
